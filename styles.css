@@ -1,0 +1,112 @@
+/* Custom stylesheet for from-scratch page - Kade Newman Final Project */
+
+body {
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  color: #f0f0f0;
+  background-color: #0a1628;
+  background-image: linear-gradient(135deg, #0a1628 0%, #1a3a5c 50%, #0d2137 100%);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+h1 {
+  font-family: 'Oswald', sans-serif;
+  color: #ffd700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 20px;
+}
+
+h2 {
+  color: #4fc3f7;
+  font-family: 'Oswald', sans-serif;
+}
+
+.div-header {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 30px;
+  text-align: center;
+  border-bottom: 3px solid #ffd700;
+  position: relative;
+}
+
+.div-content {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: rgba(20, 40, 70, 0.8);
+  border-radius: 10px;
+  position: relative;
+}
+
+.div-sidebar {
+  float: right;
+  width: 280px;
+  margin: 20px;
+  padding: 15px;
+  background-color: #1e3a5f;
+  border-left: 4px solid #ffd700;
+  color: #e0e0e0;
+}
+
+.div-footer {
+  clear: both;
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #050a14;
+  margin-top: 50px;
+}
+
+a {
+  color: #4fc3f7;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ffd700;
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+.ordered-list {
+  color: #ffffff;
+  font-size: 1.1em;
+}
+
+.nested-ul {
+  color: #b0bec5;
+  margin-left: 20px;
+}
+
+.youtube-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  max-width: 100%;
+  margin: 20px 0;
+}
+
+.youtube-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tableau-container {
+  margin: 30px 0;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 600px;
+}
