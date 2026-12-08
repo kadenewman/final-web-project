@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pitch Speed Challenge | Baseball Web App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 { font-family: 'Oswald', sans-serif; font-size: 2.5rem; margin: 20px 0; text-align: center; color: #ffd700; }
+    .game-container {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .speed-display {
+      font-family: 'Oswald', sans-serif;
+      font-size: 4rem;
+      color: #4fc3f7;
+      margin: 20px 0;
+      min-height: 80px;
+    }
+    input[type="number"] {
+      font-size: 1.5rem;
+      padding: 12px;
+      width: 150px;
+      text-align: center;
+      border-radius: 8px;
+      border: 2px solid #ffd700;
+      background: #1a1a1a;
+      color: #fff;
+      margin: 10px;
+    }
+    button {
+      background: #ffd700;
+      color: #0a1628;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.1s, background 0.2s;
+    }
+    button:hover { background: #ffed4e; transform: scale(1.05); }
+    button:active { transform: scale(0.98); }
+    .feedback { font-size: 1.3rem; margin: 15px 0; min-height: 40px; font-weight: 600; }
+    .score { font-size: 1.4rem; color: #4fc3f7; margin: 10px 0; }
+    .rounds { color: #aaa; margin-bottom: 15px; }
+    .nav { margin-top: 30px; }
+    .nav a { color: #4fc3f7; text-decoration: none; margin: 0 10px; }
+    .nav a:hover { color: #ffd700; }
+    .result-good { color: #4caf50; }
+    .result-close { color: #ff9800; }
+    .result-far { color: #f44336; }
+  </style>
+</head>
+<body>
+  <h1>⚾ Pitch Speed Challenge</h1>
+  <div class="game-container">
+    <p>Guess the speed of the next pitch! Closer guesses earn more points.</p>
+    <div class="rounds">Round: <span id="round">1</span> / 10</div>
+    <div class="speed-display" id="speedDisplay">??</div>
+    <div>
+      <input type="number" id="guess" min="50" max="105" placeholder="MPH" />
+      <button onclick="submitGuess()">Submit Guess</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="score">Score: <span id="score">0</span> points</div>
+    <button onclick="newPitch()" id="nextBtn" style="display:none;">Next Pitch</button>
+    <button onclick="resetGame()" style="background:#555; color:#fff;">Reset Game</button>
+  </div>
+  <div class="nav">
+    <a href="scratch.html">← Back to Scratch Page</a> |
+    <a href="index.html">Professional Site</a>
+  </div>
+
+  <script>
+    let currentSpeed = 0;
+    let score = 0;
+    let round = 1;
+    const totalRounds = 10;
+
+    function generateSpeed() {
+      // Realistic college/pro range: 72-98 mph
+      return Math.floor(Math.random() * 27) + 72;
+    }
+
+    function newPitch() {
+      if (round > totalRounds) {
+        document.getElementById('feedback').innerHTML = `<span class="result-good">Game Over! Final Score: ${score}</span>`;
+        document.getElementById('nextBtn').style.display = 'none';
+        return;
+      }
+      currentSpeed = generateSpeed();
+      document.getElementById('speedDisplay').textContent = '??';
+      document.getElementById('guess').value = '';
+      document.getElementById('feedback').textContent = 'Guess the velocity!';
+      document.getElementById('round').textContent = round;
+      document.getElementById('nextBtn').style.display = 'none';
+      document.getElementById('guess').focus();
+    }
+
+    function submitGuess() {
+      const guess = parseInt(document.getElementById('guess').value);
+      if (isNaN(guess) || guess < 50 || guess > 105) {
+        document.getElementById('feedback').textContent = 'Enter a number between 50 and 105.';
+        return;
+      }
+      const diff = Math.abs(guess - currentSpeed);
+      let points = 0;
+      let msg = '';
+      let cls = '';
+      if (diff === 0) {
+        points = 100;
+        msg = `Perfect! Exactly ${currentSpeed} mph! +100`;
+        cls = 'result-good';
+      } else if (diff <= 2) {
+        points = 50;
+        msg = `Very close! Actual: ${currentSpeed} mph. +50`;
+        cls = 'result-good';
+      } else if (diff <= 5) {
+        points = 25;
+        msg = `Close! Actual: ${currentSpeed} mph. +25`;
+        cls = 'result-close';
+      } else {
+        points = 5;
+        msg = `Not quite. Actual: ${currentSpeed} mph. +5`;
+        cls = 'result-far';
+      }
+      score += points;
+      document.getElementById('score').textContent = score;
+      document.getElementById('speedDisplay').textContent = currentSpeed;
+      document.getElementById('feedback').innerHTML = `<span class="${cls}">${msg}</span>`;
+      round++;
+      if (round <= totalRounds) {
+        document.getElementById('nextBtn').style.display = 'inline-block';
+      } else {
+        document.getElementById('feedback').innerHTML += `<br><span class="result-good">Game Complete! Total: ${score} points</span>`;
+      }
+    }
+
+    function resetGame() {
+      score = 0;
+      round = 1;
+      document.getElementById('score').textContent = 0;
+      newPitch();
+    }
+
+    // Start game
+    newPitch();
+  </script>
+</body>
+</html>
